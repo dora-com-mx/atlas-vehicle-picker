@@ -4,7 +4,17 @@ A browser SDK for selecting an exact catalog vehicle. A text match is not a sele
 
 **Customer release: v2.0.4 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.4 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.4) and verify its ZIP SHA-256: `e79794140bd879ee0eedcd09f3afd9356670fe796cbcb5d929ad624ad4393a32`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK, not the earlier private artifact.
 
-## Try it locally (Node 22, npm 10)
+## Start here: use the widget without npm
+
+1. [Download the v2.0.4 ZIP](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/download/v2.0.4/atlas-vehicle-picker-2.0.4.zip) and verify its SHA-256 against the digest above before extraction.
+2. Extract it, run `sha256sum -c SHA256SUMS` from the extracted `atlas-vehicle-picker-2.0.4/` directory, then run `python3 -m http.server 8000 --bind 127.0.0.1` there and open `http://127.0.0.1:8000/example/` to try the synthetic catalog.
+3. Follow the [developer quickstart](https://dora-agents.com.mx/docs/vehicle-picker/developer-quickstart) and the ZIP's `README.md` to host the browser module on your site and connect your own same-origin catalog endpoint. The widget is the product; a catalog service is not included. The [product guide](https://dora-agents.com.mx/docs/vehicle-picker/product-guide) explains fit, interaction and pilot checks.
+
+The widget is MIT licensed; keep the included license and third-party notices when redistributing it. For catalog access, use the [Dora contact route](https://dora.com.mx/contact/) linked from the product guide. The public widget and synthetic demo do not require catalog access.
+
+## Build and test from source (maintainers only; requires Node 22 and npm 10)
+
+These commands are for people modifying the SDK source, **not** for customers installing the ZIP:
 
 ```sh
 npm ci
