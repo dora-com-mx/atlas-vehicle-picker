@@ -39,3 +39,15 @@ From source, `python3 scripts/verify.py` compares two clean tarballs and checks 
 | `/compat/web` | Compatibility integration for existing forms |
 
 There is no root import, bundled backend or live catalog. The built-in adapter defaults to `/api/vehicle-catalog` and omits credentials on its requests. Keep upstream credentials and authorization on a server you control; never put them in the adapter or page. The source checkout includes examples and tests; the npm archive contains compiled ESM, declarations, this README and the MIT license.
+
+## No-npm customer kit
+
+Give adopters the versioned ZIP and its independently communicated SHA-256, not an npm tarball. The extracted README includes a loopback demo, native React host instructions and the same-origin catalog BFF contract. Only maintainers need Node/npm:
+
+```sh
+npm ci
+python3 scripts/build-kit.py verification/kit
+python3 scripts/verify-kit.py verification/kit  # rebuild twice, verify and exercise the extracted ZIP
+```
+
+Use `BROWSER_EXECUTABLE` for an installed Chromium, as for the SDK verifier. Neither command publishes anything.
