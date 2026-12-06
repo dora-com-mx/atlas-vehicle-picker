@@ -2,7 +2,7 @@
 
 A browser SDK for selecting an exact catalog vehicle. A text match is not a selection: submit the selected identity, and discard it when the user edits the label.
 
-**Local release candidate, not published.** The npm name `@dora-com-mx/vehicle-picker` is provisional. Version `2.0.4-rc.0` identifies this standalone build, not the earlier private artifact. Publishing is disabled until scope ownership and release approval are confirmed.
+**Self-hosted release candidate; no npm registry release.** The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK and its no-npm customer kit, not the earlier private artifact. Use the reviewed GitHub release ZIP and its checksum for customer distribution; do not install this package from npm.
 
 ## Try it locally (Node 22, npm 10)
 
@@ -19,7 +19,7 @@ Run either complete browser host without a registry release. From this checkout:
 HOST=plain                # or react
 DEMO=$(mktemp -d)
 cp -R "examples/$HOST/." "$DEMO/"
-cp dora-com-mx-vehicle-picker-2.0.4-rc.0.tgz "$DEMO/picker.tgz"
+cp dora-com-mx-vehicle-picker-2.0.4.tgz "$DEMO/picker.tgz"
 (cd "$DEMO" && npm install && npm run build && npm start)
 ```
 

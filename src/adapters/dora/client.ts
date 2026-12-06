@@ -16,6 +16,7 @@ import {
   statusClassOf,
 } from '../../core/index.js';
 import {
+  isCatalogDotSegment,
   normalizeDoraVehicleRow,
   parseDoraResolveEnvelope,
   parseDoraSearchEnvelope,
@@ -145,6 +146,9 @@ function validateIdentity(identity: VehicleIdentity): VehicleIdentity {
   const { id, year, make, model } = identity;
   if (typeof id !== 'string' || id.trim().length === 0) {
     throw vehicleError('invalid_query', 'Vehicle id is required.', false);
+  }
+  if (isCatalogDotSegment(id.trim())) {
+    throw vehicleError('invalid_query', 'Vehicle id cannot be a dot segment.', false);
   }
   if (!Number.isInteger(year)) {
     throw vehicleError('invalid_query', 'Vehicle year is required.', false);

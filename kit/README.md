@@ -20,7 +20,62 @@ document.querySelector('form').append(picker);
 
 Serve modules as `text/javascript`. A host can use `default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'`. No inline scripts, eval or import map needed.
 
-**Existing React host:** load the external registration module once (before rendering), render `<dora-vehicle-picker ref={ref} name="vehicle" required="" />` inside the form, and assign `ref.current.adapter` in a layout effect to the adapter created by your registration module. Pass that object as a prop to your React host, not as a string attribute to the element. React owns removal on unmount. Use the form's native FormData rather than mirroring typed text into React state. No wrapper installation needed.
+### Existing React 18 or 19 host (client-rendered)
+
+Use this path **instead of** the plain DOM example above. React renders the only picker; the registration module must not query or append to a form. The host supplies its existing, matching React and React DOM runtime; neither ships in the kit. The example imports `/assets/host-react.mjs`, a same-origin, browser-ready module supplied by the host. For a bundled host, the source of that existing-runtime entry is:
+
+Host build input (do not serve this with unresolved package imports):
+
+`host-react.mjs`
+```js
+export { createElement, useLayoutEffect, useRef } from 'react';
+export { createRoot } from 'react-dom/client';
+```
+
+Point the import at your host's equivalent exports; don't load a second React copy. The picker needs no install, JSX transform, CDN or build. Save the following three files beside the extracted `atlas-vehicle-picker.mjs` and open `react.html` over HTTP with the catalog routes below available on that origin. In an existing React tree, render `VehicleForm` there instead of creating another root.
+
+`register-picker.mjs`
+```js
+import { registerDoraVehiclePicker, createDoraVehicleCatalogAdapter } from './atlas-vehicle-picker.mjs';
+registerDoraVehiclePicker();
+export const adapter = createDoraVehicleCatalogAdapter();
+```
+
+`react.html`
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>Vehicle selection</title>
+<div id="root"></div>
+<script type="module" src="./react-main.mjs"></script>
+```
+
+`react-main.mjs`
+```js
+import { createElement as h, useLayoutEffect, useRef, createRoot } from '/assets/host-react.mjs';
+import { adapter } from './register-picker.mjs';
+
+function VehicleForm() {
+  const picker = useRef(null);
+  useLayoutEffect(() => {
+    picker.current.required = true;
+    picker.current.adapter = adapter;
+  }, []);
+  function inspect(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    form.querySelector('output').value = new FormData(form).get('vehicle');
+  }
+  return h('form', { onSubmit: inspect },
+    h('dora-vehicle-picker', { ref: picker, name: 'vehicle' }),
+    h('button', { type: 'submit' }, 'Inspect submission'),
+    h('button', { type: 'reset' }, 'Reset'),
+    h('output', null));
+}
+createRoot(document.getElementById('root')).render(h(VehicleForm));
+```
+
+Set `required` to the **boolean** `true` on the registered element. React 18 treats a `required=""` custom-element prop as a present attribute; React 19 can assign the empty string to the element's property, which leaves this picker optional. The layout effect assigns the same boolean and adapter object in both versions. Before selection, `form.checkValidity()` must be false and `new FormData(form).has('vehicle')` false. Select a row and inspect the submitted JSON; editing, retyping its label or resetting the form must not submit the old ID. The output shows the last submission, not live selection state.
 
 ## Same-origin catalog backend (BFF) contract
 
@@ -33,4 +88,4 @@ Implement these read-only routes on **your server**. The browser sends GET with 
 {"id":"demo-01","year":2020,"make":"Example","model":"Comet","trim":"","label":"2020 Example Comet","source":"dora_catalog"}
 ```
 
-Use JSON, `Cache-Control: private, no-store`, no extra properties. Year is an integer 1900–2200; id, make, model and label are nonempty trimmed strings up to 300 characters; trim may be empty (max 300). Allowlist methods, decoded path segments and exact query keys; reject duplicates, oversized inputs and invalid values. Rate-limit anonymous traffic. Build upstream calls only to a configured HTTPS origin and fixed routes; reject redirects. Ignore incoming client auth headers, inject the server-held credential only upstream, enforce deadlines and streamed response-size limits, validate the schema and project allowed fields before responding. Never proxy arbitrary URLs, headers or raw upstream errors. Use bounded errors (400 invalid, 404 stale, 429 limited, 503 unavailable); avoid logging query strings, IDs, response bodies or credentials, including at the reverse proxy. Browser defaults are 10 seconds and 1,000,000 bytes. No production proxy or live catalog is included.
+Use JSON, `Cache-Control: private, no-store`, no extra properties. Year is an integer 1900–2200; id, make, model and label are nonempty trimmed strings up to 300 characters; trim may be empty (max 300). Catalog IDs must not be `.` or `..`: URL normalization makes those path segments unresolvable. Allowlist methods, decoded path segments and exact query keys; reject duplicates, oversized inputs and invalid values. Rate-limit anonymous traffic. Build upstream calls only to a configured HTTPS origin and fixed routes; reject redirects. Ignore incoming client auth headers, inject the server-held credential only upstream, enforce deadlines and streamed response-size limits, validate the schema and project allowed fields before responding. Never proxy arbitrary URLs, headers or raw upstream errors. Use bounded errors (400 invalid, 404 stale, 429 limited, 503 unavailable); avoid logging query strings, IDs, response bodies or credentials, including at the reverse proxy. Browser defaults are 10 seconds and 1,000,000 bytes. No production proxy or live catalog is included.

@@ -7,17 +7,17 @@
   "originalManifestBlob": "c8b51c44d9f820a511b7afda13d57fd72dcaeded",
   "originalManifestSHA256": "fc42ce2fdbb2f42a6dd7b9f2e3b7e343a1e3629c77da07f6d013490b9c218ac2",
   "originalPackage": "@eahernandezv/vehicle-picker@2.0.3",
-  "standalonePackage": "@dora-com-mx/vehicle-picker@2.0.4-rc.0",
-  "standaloneManifestSHA256": "09e454653272a0516bf7ddb097b36a10be1d3036f7ff6f10796bece026bbdbbc",
-  "comparison": "The pinned src tree contains 27 regular files. Only the 23 TypeScript files were extracted; the four legacy JavaScript files below were deliberately excluded. The initial extraction changed SDK_VERSION and independently rewrote the standalone manifest. Later reviewed standalone fixes modified src/adapters/dora/client.ts and src/compat/web.ts; candidateSHA256 records the current local bytes while originalSHA256 and originalBlob record the pinned private-source bytes. The originalIncludedSourceTree is only the historical TypeScript subset, not the full original source tree or the final standalone revision.",
+  "standalonePackage": "@dora-com-mx/vehicle-picker@2.0.4",
+  "standaloneManifestSHA256": "3133872062b7e47424740c1643d0fa91f914473a029cab52c13458bbe18160f2",
+  "comparison": "The pinned src tree contains 27 regular files. Only the 23 TypeScript files were extracted; the four legacy JavaScript files below were deliberately excluded. The initial extraction changed SDK_VERSION and independently rewrote the standalone manifest. Subsequent standalone changes modified src/adapters/dora/client.ts, src/adapters/dora/schemas.ts and src/compat/web.ts; candidateSHA256 records the current local bytes while originalSHA256 and originalBlob record the pinned private-source bytes. The originalIncludedSourceTree is only the historical TypeScript subset, not the full original source tree or the final standalone revision.",
   "sources": [
     {
       "path": "src/adapters/dora/client.ts",
       "originalBlob": "f90cd4f6c19b3c712736c82ad54380b07937d37d",
       "originalSHA256": "0c71fc9dff71f6fc3add087fd5c06e21d9248c18219df4c0202845a65f853885",
-      "candidateSHA256": "057f27600192886102115cd2e32aae5a209012f16d501029fbeaf6e098ac1605",
+      "candidateSHA256": "48dc6f39e69797fc06ca7e60fd611af29fe8006e889bfbba54082a66b4308947",
       "mode": "100644",
-      "candidateBlob": "096b216773647dfe0091618692c3e9dd351d3ea5"
+      "candidateBlob": "c29b9ce19b89f4cb0b2bc893164e312ce95f2569"
     },
     {
       "path": "src/adapters/dora/index.ts",
@@ -31,9 +31,9 @@
       "path": "src/adapters/dora/schemas.ts",
       "originalBlob": "01b1dbcecf762943bf01b3e740ab8be2d4133624",
       "originalSHA256": "5e1f057fd7adcec5b2d300162a3e2ce3ae2c2f78298115ff1ce988ca6dcace4a",
-      "candidateSHA256": "5e1f057fd7adcec5b2d300162a3e2ce3ae2c2f78298115ff1ce988ca6dcace4a",
+      "candidateSHA256": "7df5d48ce4b505bcd49355807a2c6ce84af11938403b36d6a53e0c489cd053d7",
       "mode": "100644",
-      "candidateBlob": "01b1dbcecf762943bf01b3e740ab8be2d4133624"
+      "candidateBlob": "1532d26a5706498262925bba85643904997c902c"
     },
     {
       "path": "src/compat/web.ts",
@@ -87,9 +87,9 @@
       "path": "src/core/metadata.ts",
       "originalBlob": "d49e6c6e6ac6f740e2969bd8573d81448f9d4446",
       "originalSHA256": "c1ff8c052d40f1a936fb11b8f935e870de6e19773b80f78453232091f0078e3f",
-      "candidateSHA256": "3423abeaf5b7beb0e8c104259f3e3391ab64a96ee6bb10056fa5c075a602697b",
+      "candidateSHA256": "be1d1bf6c7cfdc2d090a6dfb37efe8b6ae499097384eb7248dc892e93e4f1fe5",
       "mode": "100644",
-      "candidateBlob": "7e5b02ae4693dd46b299f5351559ffad09eb5a51"
+      "candidateBlob": "fb0335430897b21057912a3e2cefa066db5222e9"
     },
     {
       "path": "src/core/state.ts",

@@ -61,6 +61,35 @@ test('search and resolve pin transport to same-origin without following redirect
     assert.equal(init.credentials, 'omit');
   }
 });
+for (const id of ['.', '..']) {
+  const row = {...vehicle, id, source:'dora_catalog'};
+  test(`dot-segment ${id} is not a selectable catalog row`, async () => {
+    const adapter = createDoraVehicleCatalogAdapter({fetch: async () =>
+      Response.json({query:'Comet', count:1, rows:[row]})});
+    await assert.rejects(adapter.search('Comet', {limit:1}), {code:'invalid_response', retryable:false});
+  });
+  test(`dot-segment ${id} is rejected before resolve transport`, async () => {
+    let calls = 0;
+    const adapter = createDoraVehicleCatalogAdapter({fetch: async () => {
+      calls++;
+      return Response.json(row);
+    }});
+    await assert.rejects(adapter.resolve(row, {}), {code:'invalid_query', retryable:false});
+    assert.equal(calls, 0);
+  });
+}
+test('dot-segment control: a dotted catalog ID round-trips from search through the resolve URL', async () => {
+  const row = {...vehicle, id:'model..v2', source:'dora_catalog'};
+  const paths = [];
+  const adapter = createDoraVehicleCatalogAdapter({basePath:'/partner/catalog', fetch: async url => {
+    const {pathname} = new URL(url, 'https://partner.invalid');
+    paths.push(pathname);
+    return Response.json(pathname.endsWith('/search') ? {query:'Comet', count:1, rows:[row]} : row);
+  }});
+  const {items} = await adapter.search('Comet', {limit:1});
+  assert.deepEqual(await adapter.resolve(items[0], {}), row);
+  assert.deepEqual(paths, ['/partner/catalog/search', '/partner/catalog/vehicles/model..v2']);
+});
 for (const wrapped of [false, true]) {
   test(`Dora search enforces the requested row limit (${wrapped ? 'platform' : 'flat'})`, async () => {
     const rows = ['one','two'].map(id => ({...vehicle, id, source:'dora_catalog'}));

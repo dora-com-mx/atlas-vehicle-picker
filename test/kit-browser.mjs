@@ -4,6 +4,7 @@ import {createServer} from 'node:http';
 import {once} from 'node:events';
 import {join} from 'node:path';
 import {chromium} from 'playwright-core';
+import {reactFiles} from './kit-react/host.mjs';
 
 const kit = process.argv[2];
 const assets = ['/example/index.html','/example/main.mjs','/example/catalog.mjs','/atlas-vehicle-picker.mjs'];
@@ -14,6 +15,8 @@ const search = '/api/vehicle-catalog/search?q=Comet&limit=5';
 const resolve = '/api/vehicle-catalog/vehicles/demo-01?year=2020&make=Example&model=Comet';
 const received = [];
 let controlCookie, foreignHits = 0;
+let reactAssets = new Map();
+const reactQuery = q => '/api/vehicle-catalog/search?'+new URLSearchParams({q,limit:'20'});
 async function listen(handler) {
   const server = createServer(handler).listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -23,7 +26,12 @@ const originOf = server => `http://127.0.0.1:${server.address().port}`;
 const foreign = await listen((req,res) => { foreignHits++; res.writeHead(404).end(); });
 const redirect = '/api/vehicle-catalog/search?q=Redirect&limit=5';
 const host = await listen((req,res) => {
-  if (assets.includes(req.url)) {
+  if (reactAssets.has(req.url)) {
+    res.writeHead(200, {'Content-Security-Policy':csp,'Content-Type':req.url.endsWith('.html')?'text/html':'text/javascript'}).end(reactAssets.get(req.url));
+  } else if ([reactQuery('Comet'),reactQuery(row.label)].includes(req.url)) {
+    const query = new URL(req.url,'http://localhost').searchParams.get('q');
+    res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify({query,rows:[row],count:1}));
+  } else if (assets.includes(req.url)) {
     if (req.url === assets[0]) controlCookie = req.headers.cookie;
     res.writeHead(200, {'Content-Security-Policy':csp,'Content-Type':req.url.endsWith('.html')?'text/html':'text/javascript'});
     res.end(readFileSync(join(kit,req.url)));
@@ -79,5 +87,32 @@ try {
     }
     assert.deepEqual(errors,[]); assert.deepEqual(await page.evaluate(()=>window.violations),[]);
     await page.close(); console.log(browser.version(),touch?'touch 390':'keyboard 1024 + catalog transport','passed');
+  }
+  for (const version of ['18.3.1','19.3.0']) {
+    reactAssets = await reactFiles(kit,version);
+    const page = await browser.newPage();
+    const errors = [], origin = originOf(host);
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.addInitScript(()=>{window.violations=[];document.addEventListener('securitypolicyviolation',e=>window.violations.push(e.effectiveDirective));});
+    const response = await page.goto(origin+'/react.html');
+    assert.equal(response.headers()['content-security-policy'],csp);
+    const input = page.getByRole('combobox'), option = page.getByRole('option');
+    await input.waitFor();
+    assert.equal(await page.locator('dora-vehicle-picker').count(),1);
+    const state = () => page.locator('form').evaluate(f=>[f.checkValidity(),new FormData(f).getAll('vehicle')]);
+    const empty = [false,[]], selected = JSON.stringify({version:1,value:identity});
+    assert.deepEqual(await state(),empty,`React ${version}: empty required form must be invalid`);
+    await input.fill('Comet'); await option.waitFor();
+    assert.deepEqual(await state(),empty);
+    await input.press('ArrowDown'); await input.press('Enter');
+    assert.deepEqual(await state(),[true,[selected]]);
+    await page.getByText('Inspect submission').click();
+    assert.equal(await page.locator('output').textContent(),selected);
+    await input.fill('Other'); assert.deepEqual(await state(),empty);
+    await input.fill(row.label); await option.waitFor(); assert.deepEqual(await state(),empty);
+    await option.click(); assert.deepEqual(await state(),[true,[selected]]);
+    await page.getByText('Reset',{exact:true}).click(); assert.deepEqual(await state(),empty);
+    assert.deepEqual(errors,[]); assert.deepEqual(await page.evaluate(()=>window.violations),[]);
+    await page.close(); console.log(browser.version(),`React ${version} extracted README passed`);
   }
 } finally { await browser?.close(); host.close(); foreign.close(); }

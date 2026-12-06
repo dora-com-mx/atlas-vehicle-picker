@@ -6,8 +6,13 @@ const trimText = (maxLength = 300) => v.pipe(v.string(), v.trim(), v.maxLength(m
 const doraYear = v.pipe(v.number(), v.integer(), v.minValue(1900), v.maxValue(2200));
 const safeCorrelationId = v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80), v.regex(/^[A-Za-z0-9._:-]+$/u));
 
+// URL parsers remove these entire segments, losing the catalog identity.
+export function isCatalogDotSegment(id: string): boolean {
+  return id === '.' || id === '..';
+}
+
 export const doraVehicleRowSchema = v.strictObject({
-  id: safeText(),
+  id: v.pipe(safeText(), v.check(id => !isCatalogDotSegment(id))),
   year: doraYear,
   make: safeText(),
   model: safeText(),
