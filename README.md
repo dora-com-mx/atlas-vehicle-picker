@@ -2,7 +2,7 @@
 
 A browser SDK for selecting an exact catalog vehicle. A text match is not a selection: submit the selected identity, and discard it when the user edits the label.
 
-**Self-hosted release candidate; no npm registry release.** The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK and its no-npm customer kit, not the earlier private artifact. Use the reviewed GitHub release ZIP and its checksum for customer distribution; do not install this package from npm.
+**Customer release: v2.0.4 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.4 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.4) and verify its ZIP SHA-256: `e79794140bd879ee0eedcd09f3afd9356670fe796cbcb5d929ad624ad4393a32`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK, not the earlier private artifact.
 
 ## Try it locally (Node 22, npm 10)
 
