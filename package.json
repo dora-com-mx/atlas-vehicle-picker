@@ -1,0 +1,65 @@
+{
+  "name": "@dora-com-mx/vehicle-picker",
+  "version": "2.0.4-rc.0",
+  "private": true,
+  "description": "Atlas Vehicle Picker: exact vehicle selection for browser applications",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist/"
+  ],
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/index.d.ts",
+      "import": "./dist/schemas/index.js"
+    },
+    "./adapters/dora": {
+      "types": "./dist/adapters/dora/index.d.ts",
+      "import": "./dist/adapters/dora/index.js"
+    },
+    "./element": {
+      "types": "./dist/element/index.d.ts",
+      "import": "./dist/element/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./compat/web": {
+      "types": "./dist/compat/web.d.ts",
+      "import": "./dist/compat/web.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "lit": "3.3.3",
+    "valibot": "1.5.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "react": "19.3.0",
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

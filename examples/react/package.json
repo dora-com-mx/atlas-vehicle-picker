@@ -1,0 +1,17 @@
+{
+  "name": "atlas-example-react",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild main.mjs --bundle --format=esm --minify --outfile=app.js",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@dora-com-mx/vehicle-picker": "file:picker.tgz",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

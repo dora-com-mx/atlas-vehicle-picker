@@ -1,0 +1,15 @@
+{
+  "name": "atlas-example-plain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild main.mjs --bundle --format=esm --minify --outfile=app.js",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@dora-com-mx/vehicle-picker": "file:picker.tgz"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

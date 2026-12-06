@@ -1,0 +1,241 @@
+{
+  "@lit-labs/ssr-dom-shim@1.6.0": {
+    "spdx": "BSD-3-Clause",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {}
+  },
+  "@lit/reactive-element@2.1.2": {
+    "spdx": "BSD-3-Clause",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1"
+    }
+  },
+  "@types/react@19.3.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "build-0",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "@types/trusted-types@2.0.7": {
+    "spdx": "MIT",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "csstype@3.2.3": {
+    "spdx": "MIT",
+    "installedIn": [
+      "build-0",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+    }
+  },
+  "lit@3.3.3": {
+    "spdx": "BSD-3-Clause",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1"
+    }
+  },
+  "lit-element@4.2.2": {
+    "spdx": "BSD-3-Clause",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "45d31799d0db956cc3eb5469346abbd9b7025babc5ff29fab10d7095da992ef1"
+    }
+  },
+  "lit-html@3.3.3": {
+    "spdx": "BSD-3-Clause",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "2b66f9390afde29edfe4314daff93f01fb182e1178053e228120178987e5db75"
+    }
+  },
+  "react@19.3.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "build-0",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  },
+  "typescript@5.9.3": {
+    "spdx": "Apache-2.0",
+    "installedIn": [
+      "build-0",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "ThirdPartyNoticeText.txt": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c",
+      "LICENSE.txt": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    }
+  },
+  "valibot@1.5.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "build-0",
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE.md": "1ca6c9ca372cffe26c313464b9d9f0aef2417b27b2bad20396f4769005122d4d"
+    }
+  },
+  "@esbuild/linux-x64@0.25.12": {
+    "spdx": "MIT",
+    "installedIn": [
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {}
+  },
+  "esbuild@0.25.12": {
+    "spdx": "MIT",
+    "installedIn": [
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE.md": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    }
+  },
+  "playwright-core@1.64.1": {
+    "spdx": "Apache-2.0",
+    "installedIn": [
+      "plain",
+      "react18.3.1",
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "NOTICE": "6d602191187b35b9b01d2cffa01c8469c2c8d9de8a96f1bf868e0f264f51c81d",
+      "ThirdPartyNotices.txt": "a549d329bad8806fe279f0ecae0fc0270dec7e7c2dc8ec10f90e394f7c32b144",
+      "LICENSE": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+    }
+  },
+  "@types/prop-types@15.7.15": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "@types/react@18.3.31": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "js-tokens@4.0.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1"
+    }
+  },
+  "loose-envify@1.4.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893"
+    }
+  },
+  "react@18.3.1": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+  },
+  "react-dom@18.3.1": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+  },
+  "scheduler@0.23.2": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react18.3.1"
+    ],
+    "noticeFiles": {
+      "LICENSE": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    }
+  },
+  "react-dom@19.3.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  },
+  "scheduler@0.28.0": {
+    "spdx": "MIT",
+    "installedIn": [
+      "react19.3.0"
+    ],
+    "noticeFiles": {
+      "LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createVehiclePickerStateMachine as machine, SDK_VERSION} from '@dora-com-mx/vehicle-picker/core';
+import {createDoraVehicleCatalogAdapter} from '@dora-com-mx/vehicle-picker/adapters/dora';
+import {catalog, vehicle} from '../examples/catalog.mjs';
+import manifest from '../package.json' with {type:'json'};
+
+test('all six public entrypoints load; SDK version matches package', async () => {
+  for (const sub of ['core','schemas','adapters/dora','element','react','compat/web']) {
+    assert.ok(Object.keys(await import(`${manifest.name}/${sub}`)).length);
+  }
+  assert.equal(SDK_VERSION, manifest.version);
+});
+test('only an explicit selection establishes identity; retyping cannot restore it', async () => {
+  const p = machine(), t = p.beginSearch('Comet', {limit:5});
+  assert.equal(p.receiveSearch(t, await catalog.search(t.query, t)), true);
+  assert.equal(p.snapshot().selection, undefined);
+  assert.equal(p.selectById(vehicle.id), true);
+  assert.equal(p.snapshot().selection.id, vehicle.id);
+  assert.equal(p.snapshot().selection.trim, '');
+  p.setQuery(vehicle.label);
+  assert.equal(p.snapshot().selection, undefined);
+  assert.equal(p.selectById(vehicle.id), false);
+});
+test('stale search ignored; duplicate IDs fail closed', async () => {
+  const p = machine(), old = p.beginSearch('old',{limit:5}), t = p.beginSearch('Comet',{limit:5});
+  assert.equal(p.receiveSearch(old, await catalog.search('old',old)), false);
+  assert.equal(p.snapshot().status, 'searching');
+  assert.equal(p.receiveSearch(t,{query:t.query,limit:t.limit,items:[vehicle,vehicle],bounded:false}),false);
+  assert.equal(p.snapshot().error.code,'invalid_response');
+  assert.equal(p.snapshot().selection,undefined);
+});
+test('transport omits credentials and rejects malformed JSON envelopes', async () => {
+  let request;
+  const adapter = createDoraVehicleCatalogAdapter({fetch: async (url, init) => {
+    request = init;
+    return Response.json({unexpected:true});
+  }});
+  await assert.rejects(adapter.search('Comet',{limit:5}), {code:'invalid_response'});
+  assert.equal(request.credentials,'omit');
+  assert.equal(new Headers(request.headers).has('authorization'),false);
+});
+for (const wrapped of [false, true]) {
+  test(`Dora search enforces the requested row limit (${wrapped ? 'platform' : 'flat'})`, async () => {
+    const rows = ['one','two'].map(id => ({...vehicle, id, source:'dora_catalog'}));
+    const data = {query:'Comet', count:rows.length, rows};
+    const adapter = createDoraVehicleCatalogAdapter({fetch: async () =>
+      Response.json(wrapped ? {ok:true, data, warnings:[]} : data)});
+    await assert.rejects(adapter.search('Comet',{limit:1}), {code:'invalid_response', retryable:false});
+    const result = await adapter.search('Comet',{limit:2});
+    assert.deepEqual(result.items.map(item => item.id), ['one','two']);
+    assert.equal(result.bounded,true);
+  });
+}

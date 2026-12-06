@@ -1,0 +1,56 @@
+{
+  "core": [
+    "ERROR_CODES",
+    "EVENT_SCHEMA_VERSION",
+    "FORM_SCHEMA_VERSION",
+    "INSTRUMENTATION_SCHEMA_VERSION",
+    "NOOP_VEHICLE_PICKER_INSTRUMENTATION",
+    "SDK_CAPABILITIES",
+    "SDK_VERSION",
+    "VehiclePickerError",
+    "createVehiclePickerInstrumentation",
+    "createVehiclePickerStateMachine",
+    "formatVehicleOptionLabels",
+    "isVehiclePickerError",
+    "parseAdapterCanonicalVehicle",
+    "parseAdapterSearchResult",
+    "queryLengthBucket",
+    "resultCountBucket",
+    "safeVehiclePickerInstrumentation",
+    "statusClassOf"
+  ],
+  "schemas": [
+    "canonicalVehicleSchema",
+    "errorCodeSchema",
+    "parseCanonicalVehicle",
+    "parseVehicleIdentity",
+    "parseVehiclePickerError",
+    "parseVehicleSearchResult",
+    "vehicleIdentitySchema",
+    "vehiclePickerErrorSchema",
+    "vehicleSearchResultSchema"
+  ],
+  "adapters/dora": [
+    "createDoraVehicleCatalogAdapter",
+    "doraFlatSearchEnvelopeSchema",
+    "doraPlatformSearchEnvelopeSchema",
+    "doraVehicleEnvelopeSchema",
+    "doraVehicleRowSchema",
+    "normalizeDoraVehicleRow",
+    "parseDoraResolveEnvelope",
+    "parseDoraSearchEnvelope",
+    "parseDoraVehicleRow"
+  ],
+  "element": [
+    "DoraVehiclePickerElement",
+    "VEHICLE_PICKER_EVENT_VERSION",
+    "makePickerEvent",
+    "registerDoraVehiclePicker"
+  ],
+  "react": [
+    "DoraVehiclePicker"
+  ],
+  "compat/web": [
+    "mountVehiclePicker"
+  ]
+}
