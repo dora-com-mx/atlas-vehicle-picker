@@ -27,6 +27,30 @@ window.probeSharedTeardown = async () => {
   }
 };
 
+window.probeReplacementHydration = async () => {
+  const first = {id:'demo-a', year:2020, make:'Example', model:'Comet'};
+  const vehicle = {...first, trim:'Sport', label:'2020 Example Comet Sport', source:'dora_catalog'};
+  const replacement = Promise.withResolvers();
+  const form = document.body.appendChild(document.createElement('form'));
+  const snapshot = () => Object.fromEntries(new FormData(form));
+  let error;
+  const mount = mountVehiclePicker(form, {
+    name:'vehicle', required:true,
+    adapter:{search:async () => ({items:[],bounded:false}), abort() {},
+      resolve:identity => identity.id === first.id ? Promise.resolve(vehicle) : replacement.promise},
+    callbacks:{onError:details => { error = details.code; }},
+  });
+  try {
+    await mount.hydrate(first);
+    const selected = snapshot();
+    const hydration = mount.hydrate({...first,id:'demo-b'});
+    const pending = snapshot();
+    replacement.reject(new Error('fixture failure'));
+    const result = await hydration;
+    return {selected, pending, rejected:snapshot(), result, error, valid:mount.element.checkValidity()};
+  } finally { mount.destroy(); form.remove(); }
+};
+
 window.probeCatalog = async () => {
   const adapter = createDoraVehicleCatalogAdapter();
   const {items: [{id, year, make, model}]} = await adapter.search('Comet', {limit: 5});

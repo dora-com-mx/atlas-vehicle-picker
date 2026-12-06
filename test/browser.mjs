@@ -39,6 +39,13 @@ async function verifyCatalogTransport(browser) {
    assert.deepEqual(await page.evaluate(() => window.probeCatalog()),row);
    assert.deepEqual(await page.evaluate(() => window.probeSharedTeardown()),
      [true,false,null,'demo-1','demo-1','demo-1'], 'teardown cancels only its own hydration');
+   const {selected, ...replacement} = await page.evaluate(() => window.probeReplacementHydration());
+   const blank = {vehicle_catalog_id:'',vehicle_year:'',vehicle_make:'',vehicle_model:'',vehicle_trim:''};
+   assert.deepEqual(selected, {vehicle_catalog_id:'demo-a',vehicle_year:'2020',vehicle_make:'Example',
+     vehicle_model:'Comet',vehicle_trim:'Sport',vehicle:JSON.stringify({version:1,value:{id:'demo-a',year:2020,make:'Example',model:'Comet'}})});
+   assert.deepEqual(replacement, {pending:blank,rejected:blank,result:null,error:'search_unavailable',valid:false},
+     'replacement must invalidate submitted identity synchronously and keep it clear after rejection');
+   console.log(browser.version(),'packed legacy replacement hydration: pending and rejected FormData passed');
    assert.deepEqual(received,[['GET',search,false,false],['GET',resolve,false,false]]);
    console.log(browser.version(),'packed catalog search + resolve: server received both GETs without Cookie or Authorization');
   } finally { await page.close(); }

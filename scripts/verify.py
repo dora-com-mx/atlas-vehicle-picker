@@ -81,4 +81,7 @@ for host,version in [('plain',None),('react','18.3.1'),('react','19.3.0')]:
         test=dest/'test/picker.test.mjs'; test.write_text(test.read_text().replace("'../package.json'","'../sdk.json'")); run(dest,'node','--test','test/picker.test.mjs')
     if options.browser:
         run(dest,'node','browser.mjs',*(['--react'] if version else []))
+        if not version:
+            shutil.copy(root/'test/catalog-origin.mjs', dest/'catalog-origin.mjs')
+            run(dest,'node','catalog-origin.mjs')
     else: print('Browser NOT RUN (pass --browser)',flush=True)

@@ -77,11 +77,23 @@ function normalizeBasePath(basePath = DEFAULT_BASE_PATH): string {
   if (typeof basePath !== 'string' || basePath.length === 0) {
     throw vehicleError('invalid_configuration', 'Invalid Dora catalog configuration.', false);
   }
-  if (!basePath.startsWith('/') || basePath.startsWith('//') || /^[a-z][a-z0-9+.-]*:/iu.test(basePath)) {
+  if (!basePath.startsWith('/') || basePath.startsWith('//') || /[\\?#\u0000-\u001f\u007f]/u.test(basePath)) {
     throw vehicleError('invalid_configuration', 'Dora catalog base path must be same-origin.', false);
   }
-  const normalized = basePath.replace(/\/+$/u, '');
-  return normalized === '' ? '/' : normalized;
+  // Use the page origin, not document.baseURI (which a <base> can change).
+  // Without a browser location, preserve root-relative URLs for injected fetch.
+  const origin = globalThis.location?.origin;
+  const reference = origin ?? 'https://catalog.invalid';
+  let resolved: URL;
+  try {
+    resolved = new URL(basePath, reference);
+  } catch {
+    throw vehicleError('invalid_configuration', 'Invalid Dora catalog configuration.', false);
+  }
+  if (resolved.origin !== reference || !/^https?:$/u.test(resolved.protocol) || resolved.pathname.startsWith('//')) {
+    throw vehicleError('invalid_configuration', 'Dora catalog base path must be same-origin.', false);
+  }
+  return (origin ?? '') + resolved.pathname.replace(/\/+$/u, '');
 }
 
 function validateFetch(fetcher: typeof globalThis.fetch | undefined): typeof globalThis.fetch {
@@ -407,6 +419,8 @@ export function createDoraVehicleCatalogAdapter(options: DoraVehicleCatalogAdapt
       const transport = (async (): Promise<TransportResponse> => {
         const response = await fetcher(url, {
           method: 'GET',
+          mode: 'same-origin',
+          redirect: 'error',
           credentials: 'omit',
           headers: { Accept: 'application/json' },
           signal: controller.signal,

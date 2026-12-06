@@ -40,6 +40,27 @@ test('transport omits credentials and rejects malformed JSON envelopes', async (
   assert.equal(request.credentials,'omit');
   assert.equal(new Headers(request.headers).has('authorization'),false);
 });
+test('catalog rejects non-path configuration before transport', () => {
+  for (const basePath of ['//foreign.invalid/catalog', '/catalog?unexpected', '/catalog#fragment', '/catalog\\sub', '/catalog\nsub']) {
+    assert.throws(() => createDoraVehicleCatalogAdapter({basePath}), {code:'invalid_configuration'});
+  }
+});
+test('search and resolve pin transport to same-origin without following redirects', async () => {
+  const calls = [];
+  const adapter = createDoraVehicleCatalogAdapter({basePath:'/partner/catalog/', fetch: async (url, init) => {
+    calls.push({url, init});
+    throw new TypeError('network error');
+  }});
+  await assert.rejects(adapter.search('Comet', {limit:1}), {code:'search_unavailable'});
+  await assert.rejects(adapter.resolve(vehicle, {}), {code:'search_unavailable'});
+  assert.equal(calls.length, 2);
+  for (const {url, init} of calls) {
+    assert.ok(new URL(url, 'https://partner.invalid').pathname.startsWith('/partner/catalog/'));
+    assert.equal(init.mode, 'same-origin');
+    assert.equal(init.redirect, 'error');
+    assert.equal(init.credentials, 'omit');
+  }
+});
 for (const wrapped of [false, true]) {
   test(`Dora search enforces the requested row limit (${wrapped ? 'platform' : 'flat'})`, async () => {
     const rows = ['one','two'].map(id => ({...vehicle, id, source:'dora_catalog'}));

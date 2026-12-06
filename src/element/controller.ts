@@ -233,12 +233,19 @@ export class DoraVehiclePickerController {
     }
     this.cancelDebounce();
     this.abortActiveOperation('superseded');
-    this.requestedValue = Object.freeze({ id: value.id, year: value.year, make: value.make, model: value.model });
+    const hadSelection = this._selection !== null;
+    const hydrationValue = Object.freeze({ id: value.id, year: value.year, make: value.make, model: value.model });
+    this.requestedValue = hydrationValue;
     this.clearUnsafeState(false);
     this.notifyHost();
+    if (hadSelection) {
+      const generation = this.operationId;
+      this.emitCleared('host');
+      // A clear listener may synchronously start a different operation.
+      if (!this.isActiveOperation(generation)) return;
+    }
     if (!this.canOperate()) return;
 
-    const hydrationValue = this.requestedValue;
     const { id, abortController } = this.beginOperation({ operation: 'hydrate', trigger });
     const token = this.state.beginHydration(hydrationValue);
     this.notifyHost();
