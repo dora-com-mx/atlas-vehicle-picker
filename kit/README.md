@@ -1,5 +1,7 @@
 # Atlas Vehicle Picker — self-hosted browser kit
 
+**The picker itself needs no token, API key, or separately installed runtime libraries.** Its dependencies are bundled. The demo uses local sample data. For live search, supply a data source: your own catalog needs no Dora access. If you choose Dora's catalog, only your backend authenticates to Dora. Neither the visitor nor the widget supplies a Dora token.
+
 No npm, CDN, React dependency or customer build step. Use a modern browser with ES modules, Shadow DOM and form-associated custom elements. Compare the ZIP SHA-256 with the digest supplied by your trusted release contact **before extracting**. Inside the extracted version directory run `sha256sum -c SHA256SUMS`. The manifest identifies the SDK version, builder lockfile and payload hashes; hashes are not signatures. Keep LICENSE and THIRD-PARTY-NOTICES.txt with redistributed copies.
 
 ## Try the synthetic catalog
@@ -78,6 +80,8 @@ createRoot(document.getElementById('root')).render(h(VehicleForm));
 Set `required` to the **boolean** `true` on the registered element. React 18 treats a `required=""` custom-element prop as a present attribute; React 19 can assign the empty string to the element's property, which leaves this picker optional. The layout effect assigns the same boolean and adapter object in both versions. Before selection, `form.checkValidity()` must be false and `new FormData(form).has('vehicle')` false. Select a row and inspect the submitted JSON; editing, retyping its label or resetting the form must not submit the old ID. The output shows the last submission, not live selection state.
 
 ## Same-origin catalog backend (BFF) contract
+
+These are your website's routes for the built-in adapter, not Dora gateway URLs. Keep this browser contract independent of your catalog provider. For the proposed Dora integration, your backend maps search and exact lookup to `/v1/vehicle-catalog/search` and `/v1/vehicle-catalog/vehicles/{id}` respectively. Authenticate every upstream request on the server and return only the validated fields below. See the [optional Dora integration guide](https://github.com/dora-com-mx/atlas-vehicle-picker/blob/main/DORA-INTEGRATION.md).
 
 Implement these read-only routes on **your server**. The browser sends GET with credentials omitted, no authorization header and no redirects. Do not require session cookies on these routes. Only expose catalog data approved for anonymous browser access. Never embed an upstream token in a module, query, cookie, storage or example.
 

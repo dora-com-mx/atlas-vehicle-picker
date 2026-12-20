@@ -1,6 +1,10 @@
 # Atlas Vehicle Picker
 
-A browser SDK for selecting an exact catalog vehicle. A text match is not a selection: submit the selected identity, and discard it when the user edits the label.
+**Standalone browser component. No token, API key, or separate runtime libraries to install.** The self-hosted ZIP includes the libraries the picker uses. Plain HTML works without React, npm, a CDN, or a build step.
+
+Try the included demo without a backend service. For real vehicles, connect your own catalog (no Dora account required) or have your server access Dora's catalog with separate authorization. The picker never needs that credential. A text match is not a selection: submit the selected identity and discard it when the user edits the label.
+
+[Solution architecture](ARCHITECTURE.md) · [Host integration kit](kit/README.md) · [Optional Dora catalog integration](DORA-INTEGRATION.md)
 
 **Customer release: v2.0.4 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.4 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.4) and verify its ZIP SHA-256: `e79794140bd879ee0eedcd09f3afd9356670fe796cbcb5d929ad624ad4393a32`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK, not the earlier private artifact.
 
