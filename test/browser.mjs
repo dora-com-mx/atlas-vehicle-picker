@@ -5,6 +5,52 @@ import {once} from 'node:events';
 import {createServer} from 'node:http';
 import {build} from 'esbuild';
 
+async function verifyPendingEdit(picker, input, identity) {
+ const results = {};
+ for (const action of ['enable','reconnect','replace']) {
+  const finishProbe = await picker.evaluateHandle(async (el, identity) => {
+   const catalog = el.adapter;
+   let calls = 0, cleared = 0, finish;
+   const onClear = () => cleared++;
+   el.addEventListener('vehicle-cleared', onClear);
+   el.adapter = {...catalog, resolve(...args) {
+    if (++calls === 1) return new Promise(resolve => { finish = resolve; });
+    return catalog.resolve(...args);
+   }};
+   const pending = el.hydrate(identity);
+   await el.updateComplete;
+   return async () => {
+    finish(await catalog.resolve(identity, {}));
+    await pending;
+    await el.updateComplete;
+    const result = {calls, cleared, submitted:new FormData(el.form).get('vehicle')};
+    el.removeEventListener('vehicle-cleared', onClear);
+    el.clear();
+    el.adapter = catalog;
+    return result;
+   };
+  }, identity);
+  await input.fill('Z');
+  assert.equal(await picker.evaluate(el => new FormData(el.form).get('vehicle')), null);
+  await picker.evaluate(async (el, action) => {
+   if (action === 'enable') {
+    el.disabled = true;
+    await el.updateComplete;
+    el.disabled = false;
+   } else if (action === 'reconnect') {
+    const parent = el.parentNode;
+    el.remove();
+    parent.append(el);
+   } else el.adapter = {...el.adapter};
+   await el.updateComplete;
+  }, action);
+  results[action] = await finishProbe.evaluate(finish => finish());
+  await finishProbe.dispose();
+ }
+ const empty = {calls:1, cleared:0, submitted:null};
+ assert.deepEqual(results, {enable:empty, reconnect:empty, replace:empty});
+}
+
 // A separate loopback origin allows real fetch without changing the interactive host CSP.
 async function verifyCatalogTransport(browser) {
  const {outputFiles} = await build({entryPoints:['transport-probe.mjs'], bundle:true, write:false, format:'esm'});
@@ -89,6 +135,7 @@ try {
   await picker.evaluate(el=>{el.disabled=false;});assert.deepEqual(await state(),[null,false]);
   await input.fill('Comet');await option.click();assert.deepEqual(await state(),[selected,true]);
   await page.getByText('Reset',{exact:true}).click();assert.deepEqual(await state(),[null,false]);
+  if (!touch && !process.argv.includes('--react')) await verifyPendingEdit(picker, input, identity);
   assert.deepEqual(errors,[]);assert.deepEqual(await page.evaluate(()=>window.violations),[]);
   assert.deepEqual(requests,[['GET',origin+'/',false],['GET',origin+'/app.js',false]]);
   console.log(browser.version(),touch?'touch 390':'keyboard 1024','form lifecycle, mouse reselection, CSP and credential-free requests passed');await page.close();

@@ -419,11 +419,10 @@ export class DoraVehiclePickerController {
 
   private clearSelectionForEditing(): boolean {
     const hadSelection = this._selection !== null || this._value !== null;
-    if (!hadSelection) return false;
     this._selection = null;
     this._value = null;
     this.requestedValue = null;
-    return true;
+    return hadSelection;
   }
 
   private clearUnsafeState(clearRequested: boolean): void {
