@@ -6,12 +6,12 @@ Try the included demo without a backend service. For real vehicles, connect your
 
 [Solution architecture](ARCHITECTURE.md) · [Host integration kit](kit/README.md) · [Optional Dora catalog integration](DORA-INTEGRATION.md)
 
-**Customer release: v2.0.4 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.4 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.4) and verify its ZIP SHA-256: `e79794140bd879ee0eedcd09f3afd9356670fe796cbcb5d929ad624ad4393a32`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`). Version `2.0.4` identifies this standalone SDK, not the earlier private artifact.
+**Customer release: v2.0.5 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.5 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.5) and verify its ZIP SHA-256: `4cbcd3db95e1b64906a649065cf029e0b67aff91cc2266610ed750633148259c`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`).
 
 ## Start here: use the widget without npm
 
-1. [Download the v2.0.4 ZIP](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/download/v2.0.4/atlas-vehicle-picker-2.0.4.zip) and verify its SHA-256 against the digest above before extraction.
-2. Extract it, run `sha256sum -c SHA256SUMS` from the extracted `atlas-vehicle-picker-2.0.4/` directory, then run `python3 -m http.server 8000 --bind 127.0.0.1` there and open `http://127.0.0.1:8000/example/` to try the synthetic catalog.
+1. [Download the v2.0.5 ZIP](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/download/v2.0.5/vehicle-picker-2.0.5.zip) and verify its SHA-256 against the digest above before extraction.
+2. Extract it, run `sha256sum -c SHA256SUMS` from the extracted `vehicle-picker-2.0.5/` directory, then run `python3 -m http.server 8000 --bind 127.0.0.1` there and open `http://127.0.0.1:8000/example/` to try the synthetic catalog.
 3. Follow the [developer quickstart](https://dora.com.mx/docs/vehicle-picker/developer-quickstart) and the ZIP's `README.md` to host the browser module on your site and connect your own same-origin catalog endpoint. The widget is the product; a catalog service is not included. The [product guide](https://dora.com.mx/docs/vehicle-picker/product-guide) explains fit, interaction and pilot checks.
 
 The widget is MIT licensed; keep the included license and third-party notices when redistributing it. For catalog access, use the [Dora contact route](https://dora.com.mx/contact/) linked from the product guide. The public widget and synthetic demo do not require catalog access.
@@ -64,6 +64,6 @@ python3 scripts/build-kit.py verification/kit
 python3 scripts/verify-kit.py verification/kit --candidate-only  # rebuild twice and test the extracted ZIP
 ```
 
-Source builds produce `vehicle-picker-<version>.zip`. Use `vehicle-picker.mjs` for new integrations. The kit also includes the original standalone `atlas-vehicle-picker.mjs` for existing imports. The published v2.0.4 ZIP above contains only the original module name. Follow the README inside the ZIP you downloaded.
+Source builds produce `vehicle-picker-<version>.zip`. Use `vehicle-picker.mjs` for new integrations. The kit also includes the original standalone `atlas-vehicle-picker.mjs` for existing imports. Load only one copy.
 
 Use `BROWSER_EXECUTABLE` for an installed Chromium, as for the SDK verifier. Neither command publishes anything.
