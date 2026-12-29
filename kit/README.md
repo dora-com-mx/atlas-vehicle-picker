@@ -81,7 +81,7 @@ Set `required` to the **boolean** `true` on the registered element. React 18 tre
 
 ## Same-origin catalog backend (BFF) contract
 
-These are your website's routes for the built-in adapter, not Dora gateway URLs. Keep this browser contract independent of your catalog provider. For the proposed Dora integration, your backend maps search and exact lookup to `/v1/vehicle-catalog/search` and `/v1/vehicle-catalog/vehicles/{id}` respectively. Authenticate every upstream request on the server and return only the validated fields below. See the [optional Dora integration guide](https://github.com/dora-com-mx/atlas-vehicle-picker/blob/main/DORA-INTEGRATION.md).
+These are your website's routes for the built-in adapter, not Dora gateway URLs. Keep this browser contract independent of your catalog provider. For the proposed Dora integration, your backend maps search and exact lookup to `/v1/vehicle-catalog/search` and `/v1/vehicle-catalog/vehicles/{id}` respectively. Authenticate every upstream request on the server and return only the validated fields below. See the [optional Dora integration guide](https://github.com/dora-com-mx/vehicle-picker/blob/main/DORA-INTEGRATION.md).
 
 Implement these read-only routes on **your server**. The browser sends GET with credentials omitted, no authorization header and no redirects. Do not require session cookies on these routes. Only expose catalog data approved for anonymous browser access. Never embed an upstream token in a module, query, cookie, storage or example.
 

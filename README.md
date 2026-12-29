@@ -6,11 +6,11 @@ Try the included demo without a backend service. For real vehicles, connect your
 
 [Solution architecture](ARCHITECTURE.md) · [Host integration kit](kit/README.md) · [Optional Dora catalog integration](DORA-INTEGRATION.md)
 
-**Customer release: v2.0.5 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.5 release](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/tag/v2.0.5) and verify its ZIP SHA-256: `4cbcd3db95e1b64906a649065cf029e0b67aff91cc2266610ed750633148259c`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`).
+**Customer release: v2.0.5 self-hosted ZIP; no npm registry release.** Download the versioned kit from the [GitHub v2.0.5 release](https://github.com/dora-com-mx/vehicle-picker/releases/tag/v2.0.5) and verify its ZIP SHA-256: `4cbcd3db95e1b64906a649065cf029e0b67aff91cc2266610ed750633148259c`. The kit contains a browser-ready ESM module, synthetic demo, MIT/third-party notices, and a same-origin catalog backend contract. Customers do not need npm or a build step. The npm name `@dora-com-mx/vehicle-picker` is only a provisional manifest identity with publication disabled (`private: true`).
 
 ## Start here: use the widget without npm
 
-1. [Download the v2.0.5 ZIP](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/download/v2.0.5/vehicle-picker-2.0.5.zip) and verify its SHA-256 against the digest above before extraction.
+1. [Download the v2.0.5 ZIP](https://github.com/dora-com-mx/vehicle-picker/releases/download/v2.0.5/vehicle-picker-2.0.5.zip) and verify its SHA-256 against the digest above before extraction.
 2. Extract it, run `sha256sum -c SHA256SUMS` from the extracted `vehicle-picker-2.0.5/` directory, then run `python3 -m http.server 8000 --bind 127.0.0.1` there and open `http://127.0.0.1:8000/example/` to try the synthetic catalog.
 3. Follow the [developer quickstart](https://dora.com.mx/docs/vehicle-picker/developer-quickstart) and the ZIP's `README.md` to host the browser module on your site and connect your own same-origin catalog endpoint. The widget is the product; a catalog service is not included. The [product guide](https://dora.com.mx/docs/vehicle-picker/product-guide) explains fit, interaction and pilot checks.
 
