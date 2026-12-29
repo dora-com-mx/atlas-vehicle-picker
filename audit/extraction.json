@@ -7,8 +7,8 @@
   "originalManifestBlob": "c8b51c44d9f820a511b7afda13d57fd72dcaeded",
   "originalManifestSHA256": "fc42ce2fdbb2f42a6dd7b9f2e3b7e343a1e3629c77da07f6d013490b9c218ac2",
   "originalPackage": "@eahernandezv/vehicle-picker@2.0.3",
-  "standalonePackage": "@dora-com-mx/vehicle-picker@2.0.4",
-  "standaloneManifestSHA256": "3133872062b7e47424740c1643d0fa91f914473a029cab52c13458bbe18160f2",
+  "standalonePackage": "@dora-com-mx/vehicle-picker@2.0.5",
+  "standaloneManifestSHA256": "e280683642d93658eb1759dc5b7030ddf37682542bb5960d3437635be8c963f6",
   "comparison": "The pinned src tree contains 27 regular files. Only the 23 TypeScript files were extracted; the four legacy JavaScript files below were deliberately excluded. The initial extraction changed SDK_VERSION and independently rewrote the standalone manifest. Subsequent standalone changes modified src/adapters/dora/client.ts, src/adapters/dora/schemas.ts and src/compat/web.ts; candidateSHA256 records the current local bytes while originalSHA256 and originalBlob record the pinned private-source bytes. The originalIncludedSourceTree is only the historical TypeScript subset, not the full original source tree or the final standalone revision.",
   "sources": [
     {
@@ -87,9 +87,9 @@
       "path": "src/core/metadata.ts",
       "originalBlob": "d49e6c6e6ac6f740e2969bd8573d81448f9d4446",
       "originalSHA256": "c1ff8c052d40f1a936fb11b8f935e870de6e19773b80f78453232091f0078e3f",
-      "candidateSHA256": "be1d1bf6c7cfdc2d090a6dfb37efe8b6ae499097384eb7248dc892e93e4f1fe5",
+      "candidateSHA256": "9692228efbf65dcd6a56ff0a417ccf789517f075a787c1e1bc5b22e005beda38",
       "mode": "100644",
-      "candidateBlob": "fb0335430897b21057912a3e2cefa066db5222e9"
+      "candidateBlob": "06635692c1d399404b63a46059fa0b6b5fb5804c"
     },
     {
       "path": "src/core/state.ts",

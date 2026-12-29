@@ -8,7 +8,7 @@
   "dist/core/index.d.ts": "b12a01e1c39ea68923e6c59fd6edc24bb9284bba27fb3b29118a33959c17e187",
   "dist/core/instrumentation.d.ts": "9afecce3609f55ba4f4a76d80c5d652384011a56f7494dba1345b25996e4c1d1",
   "dist/core/labels.d.ts": "e268c3b2a250f051362d0ddeace7a183ef193a07850989e3f986d485b59b35d9",
-  "dist/core/metadata.d.ts": "c8b7b4468afffff256d3bbd84161284c6c2d4582a95cb2a37a8f0bc8da41e6ff",
+  "dist/core/metadata.d.ts": "4df782dd4fc3113b8a4b7cca23fd8549efee10100131f7e8ea1158dd63ff48c9",
   "dist/core/state.d.ts": "3d6b4ce5ea784a2ad703f4ef440f03244839087c9b0a68ebf99558be83a5bbfe",
   "dist/core/types.d.ts": "139c1d317d7fc4af8b6ebffb947f50d33c1ef19c637eb9147565d78188bcabc7",
   "dist/element/controller.d.ts": "55d4d867a98eaeb8dbfc01bb0132ed5dfb713c42aa05d37667332893aa07d870",

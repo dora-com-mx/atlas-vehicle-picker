@@ -12,7 +12,7 @@ Try the included demo without a backend service. For real vehicles, connect your
 
 1. [Download the v2.0.4 ZIP](https://github.com/dora-com-mx/atlas-vehicle-picker/releases/download/v2.0.4/atlas-vehicle-picker-2.0.4.zip) and verify its SHA-256 against the digest above before extraction.
 2. Extract it, run `sha256sum -c SHA256SUMS` from the extracted `atlas-vehicle-picker-2.0.4/` directory, then run `python3 -m http.server 8000 --bind 127.0.0.1` there and open `http://127.0.0.1:8000/example/` to try the synthetic catalog.
-3. Follow the [developer quickstart](https://dora-agents.com.mx/docs/vehicle-picker/developer-quickstart) and the ZIP's `README.md` to host the browser module on your site and connect your own same-origin catalog endpoint. The widget is the product; a catalog service is not included. The [product guide](https://dora-agents.com.mx/docs/vehicle-picker/product-guide) explains fit, interaction and pilot checks.
+3. Follow the [developer quickstart](https://dora.com.mx/docs/vehicle-picker/developer-quickstart) and the ZIP's `README.md` to host the browser module on your site and connect your own same-origin catalog endpoint. The widget is the product; a catalog service is not included. The [product guide](https://dora.com.mx/docs/vehicle-picker/product-guide) explains fit, interaction and pilot checks.
 
 The widget is MIT licensed; keep the included license and third-party notices when redistributing it. For catalog access, use the [Dora contact route](https://dora.com.mx/contact/) linked from the product guide. The public widget and synthetic demo do not require catalog access.
 
@@ -33,7 +33,7 @@ Run either complete browser host without a registry release. From this checkout:
 HOST=plain                # or react
 DEMO=$(mktemp -d)
 cp -R "examples/$HOST/." "$DEMO/"
-cp dora-com-mx-vehicle-picker-2.0.4.tgz "$DEMO/picker.tgz"
+cp dora-com-mx-vehicle-picker-2.0.5.tgz "$DEMO/picker.tgz"
 (cd "$DEMO" && npm install && npm run build && npm start)
 ```
 
