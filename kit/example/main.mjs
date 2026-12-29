@@ -1,4 +1,4 @@
-import {registerDoraVehiclePicker} from '../atlas-vehicle-picker.mjs';
+import {registerDoraVehiclePicker} from '../vehicle-picker.mjs';
 registerDoraVehiclePicker();
 const picker = document.createElement('dora-vehicle-picker');
 Object.assign(picker,{adapter:catalog,name:'vehicle',required:true});

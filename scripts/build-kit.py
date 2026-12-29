@@ -61,7 +61,7 @@ def verify_dependencies(root, cache):
 
 def build(out, root, cache):
     version = json.loads((root / 'package.json').read_bytes())['version']
-    name = f'atlas-vehicle-picker-{version}'
+    name = f'vehicle-picker-{version}'
     status = subprocess.check_output(['git', 'status', '--porcelain'], cwd=root)
     if status:
         raise ValueError('Commit source changes first; place outputs outside the tree or under verification/.')
@@ -75,10 +75,12 @@ def build(out, root, cache):
         'example/catalog.mjs': 'examples/plain/catalog.mjs',
     }.items()}
     with tempfile.TemporaryDirectory() as tmp:
-        bundle = Path(tmp) / 'atlas-vehicle-picker.mjs'
+        bundle = Path(tmp) / 'vehicle-picker.mjs'
         subprocess.run([root/'node_modules/.bin/esbuild', 'kit/entry.mjs', '--bundle', '--minify',
                         '--format=esm', '--platform=browser', '--target=es2022', f'--outfile={bundle}'], cwd=root, check=True)
         files[bundle.name] = bundle.read_bytes()
+        # Existing hosts may copy only this file, so it must remain standalone.
+        files['atlas-vehicle-picker.mjs'] = files[bundle.name]
     notices = []
     for pkg, license in [('lit','LICENSE'), ('lit-element','LICENSE'), ('lit-html','LICENSE'),
                          ('@lit/reactive-element','LICENSE'), ('valibot','LICENSE.md')]:

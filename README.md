@@ -1,4 +1,4 @@
-# Atlas Vehicle Picker
+# Vehicle Picker
 
 **Standalone browser component. No token, API key, or separate runtime libraries to install.** The self-hosted ZIP includes the libraries the picker uses. Plain HTML works without React, npm, a CDN, or a build step.
 
@@ -61,7 +61,9 @@ Give adopters the versioned ZIP and its independently communicated SHA-256, not 
 ```sh
 npm ci
 python3 scripts/build-kit.py verification/kit
-python3 scripts/verify-kit.py verification/kit  # rebuild twice, verify and exercise the extracted ZIP
+python3 scripts/verify-kit.py verification/kit --candidate-only  # rebuild twice and test the extracted ZIP
 ```
+
+Source builds produce `vehicle-picker-<version>.zip`. Use `vehicle-picker.mjs` for new integrations. The kit also includes the original standalone `atlas-vehicle-picker.mjs` for existing imports. The published v2.0.4 ZIP above contains only the original module name. Follow the README inside the ZIP you downloaded.
 
 Use `BROWSER_EXECUTABLE` for an installed Chromium, as for the SDK verifier. Neither command publishes anything.

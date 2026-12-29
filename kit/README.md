@@ -1,4 +1,4 @@
-# Atlas Vehicle Picker — self-hosted browser kit
+# Vehicle Picker — self-hosted browser kit
 
 **The picker itself needs no token, API key, or separately installed runtime libraries.** Its dependencies are bundled. The demo uses local sample data. For live search, supply a data source: your own catalog needs no Dora access. If you choose Dora's catalog, only your backend authenticates to Dora. Neither the visitor nor the widget supplies a Dora token.
 
@@ -13,7 +13,7 @@ From the extracted directory run `python3 -m http.server 8000 --bind 127.0.0.1`,
 Copy the version directory to your HTTPS origin. Put the following in an **external module** beside the bundle. Keep the picker inside your host form and read `new FormData(form).get('vehicle')` on submit. Revalidate that identity on your server; a browser form is not an authorization boundary. Pin the version directory; to roll back, restore the previous module URL.
 
 ```js
-import { registerDoraVehiclePicker, createDoraVehicleCatalogAdapter } from './atlas-vehicle-picker.mjs';
+import { registerDoraVehiclePicker, createDoraVehicleCatalogAdapter } from './vehicle-picker.mjs';
 registerDoraVehiclePicker();
 const picker = document.createElement('dora-vehicle-picker');
 Object.assign(picker, {name: 'vehicle', required: true, adapter: createDoraVehicleCatalogAdapter()});
@@ -34,11 +34,11 @@ export { createElement, useLayoutEffect, useRef } from 'react';
 export { createRoot } from 'react-dom/client';
 ```
 
-Point the import at your host's equivalent exports; don't load a second React copy. The picker needs no install, JSX transform, CDN or build. Save the following three files beside the extracted `atlas-vehicle-picker.mjs` and open `react.html` over HTTP with the catalog routes below available on that origin. In an existing React tree, render `VehicleForm` there instead of creating another root.
+Point the import at your host's equivalent exports; don't load a second React copy. The picker needs no install, JSX transform, CDN or build. Save the following three files beside the extracted `vehicle-picker.mjs` and open `react.html` over HTTP with the catalog routes below available on that origin. In an existing React tree, render `VehicleForm` there instead of creating another root.
 
 `register-picker.mjs`
 ```js
-import { registerDoraVehiclePicker, createDoraVehicleCatalogAdapter } from './atlas-vehicle-picker.mjs';
+import { registerDoraVehiclePicker, createDoraVehicleCatalogAdapter } from './vehicle-picker.mjs';
 registerDoraVehiclePicker();
 export const adapter = createDoraVehicleCatalogAdapter();
 ```

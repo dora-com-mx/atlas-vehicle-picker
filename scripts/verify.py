@@ -6,7 +6,7 @@ parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
 parser.add_argument('--browser', action='store_true', help='run packed browser gates')
 options = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
-work = Path(tempfile.mkdtemp(prefix='atlas-verify-'))
+work = Path(tempfile.mkdtemp(prefix='vehicle-picker-verify-'))
 print('Evidence:', work, flush=True)
 os.environ.update(npm_config_audit='false', npm_config_fund='false', npm_config_userconfig=os.devnull)
 def run(cwd, *args):

@@ -62,7 +62,7 @@ async function verifyCatalogTransport(browser) {
  let controlCookieSeen = false;
  const fixture = createServer((req,res) => {
   if (req.url === '/') {
-   controlCookieSeen = req.headers.cookie === 'atlas_probe=synthetic';
+   controlCookieSeen = req.headers.cookie === 'picker_probe=synthetic';
    res.writeHead(200, {'Content-Type':'text/html', 'Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"});
    res.end('<script type="module" src="/probe.js"></script>');
   } else if (req.url === '/probe.js') {
@@ -79,7 +79,7 @@ async function verifyCatalogTransport(browser) {
   const origin = `http://127.0.0.1:${fixture.address().port}`;
   const page = await browser.newPage();
   try {
-   await page.context().addCookies([{url:origin+'/', name:'atlas_probe', value:'synthetic'}]);
+   await page.context().addCookies([{url:origin+'/', name:'picker_probe', value:'synthetic'}]);
    await page.goto(origin);
    assert.equal(controlCookieSeen,true,'same-origin navigation must carry the synthetic cookie');
    assert.deepEqual(await page.evaluate(() => window.probeCatalog()),row);

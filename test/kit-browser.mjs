@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core';
 import {reactFiles} from './kit-react/host.mjs';
 
 const kit = process.argv[2];
-const assets = ['/example/index.html','/example/main.mjs','/example/catalog.mjs','/atlas-vehicle-picker.mjs'];
+const assets = ['/example/index.html','/example/main.mjs','/example/catalog.mjs','/vehicle-picker.mjs'];
 const csp = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
 const row = {id:'demo-01', year:2020, make:'Example', model:'Comet', trim:'', label:'2020 Example Comet', source:'dora_catalog'};
 const identity = {id:row.id, year:row.year, make:row.make, model:row.model};
@@ -72,7 +72,7 @@ try {
     assert.deepEqual(requests.slice().sort(),assets.map(p=>origin+p).sort());
     if (!touch) {
       const result = await page.evaluate(async identity=>{
-        const {createDoraVehicleCatalogAdapter} = await import('/atlas-vehicle-picker.mjs');
+        const {createDoraVehicleCatalogAdapter} = await import('/vehicle-picker.mjs');
         const adapter = createDoraVehicleCatalogAdapter();
         const found = await adapter.search('Comet',{limit:5});
         const vehicle = await adapter.resolve(identity,{});

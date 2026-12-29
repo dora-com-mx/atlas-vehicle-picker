@@ -25,9 +25,9 @@ commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=Tr
 def blob(path):
     return subprocess.check_output(['git', 'show', f'{commit}:{path}'], cwd=root)
 version = json.loads(blob('package.json'))['version']
-name = f'atlas-vehicle-picker-{version}'
+name = f'vehicle-picker-{version}'
 filename = name + '.zip'
-payload = {'LICENSE','README.md','THIRD-PARTY-NOTICES.txt','atlas-vehicle-picker.mjs',
+payload = {'LICENSE','README.md','THIRD-PARTY-NOTICES.txt','vehicle-picker.mjs','atlas-vehicle-picker.mjs',
            'example/index.html','example/main.mjs','example/catalog.mjs'}
 
 
@@ -69,6 +69,7 @@ with tempfile.TemporaryDirectory() as tmp:
     require(manifest['lockSHA256'] == hashlib.sha256(blob('package-lock.json')).hexdigest(),
             'manifest lock differs')
     hashes = {p:hashlib.sha256((kit/p).read_bytes()).hexdigest() for p in payload}
+    require(hashes['vehicle-picker.mjs'] == hashes['atlas-vehicle-picker.mjs'], 'legacy bundle differs')
     require(manifest['version'] == version and manifest['name'] == name and manifest['files'] == hashes,
             'manifest identity or hashes differ')
     subprocess.run(['node',source/'test/kit-browser.mjs',kit], cwd=source, env=env, check=True)
